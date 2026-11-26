@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World Today — Thursday, 26 November 2026</title>
+<style>
+  :root{
+    --paper:#f8f3e6;
+    --ink:#17130c;
+    --muted:#5c5546;
+    --red:#9e1b1b;
+    --hair:#17130c;
+    --box:#f1e9d4;
+    --display:"Playfair Display","Noto Serif Display",Georgia,"Noto Serif",serif;
+    --serif:Georgia,"Noto Serif","Liberation Serif","DejaVu Serif",serif;
+    --sans:"Noto Sans","Helvetica Neue",Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:768px;height:1024px;overflow:hidden;background:var(--paper);}
+  body{font-family:var(--serif);color:var(--ink);}
+  .page{width:768px;height:1024px;padding:14px 28px 8px 28px;display:flex;flex-direction:column;}
+
+  /* ---------- masthead ---------- */
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;
+    font-family:var(--sans);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+    padding-bottom:3px;}
+  .masthead{text-align:center;font-family:var(--display);font-weight:900;
+    font-size:52px;line-height:1;letter-spacing:.005em;padding:1px 0 3px 0;}
+  .rule-thick{border-top:3.5px solid var(--hair);}
+  .rule-thin{border-top:1px solid var(--hair);margin-top:2px;}
+  .dateline{display:flex;justify-content:space-between;align-items:baseline;
+    padding:5px 1px 5px 1px;border-bottom:1px solid var(--hair);}
+  .dateline .side{font-family:var(--sans);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);width:200px;}
+  .dateline .side.r{text-align:right;}
+  .dateline .date{font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.1;letter-spacing:.01em;text-align:center;white-space:nowrap;}
+
+  /* ---------- lead ---------- */
+  .lead{padding-top:5px;text-align:center;}
+  .kicker{font-family:var(--sans);font-weight:700;font-size:11px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--red);margin-bottom:4px;}
+  .lead h1{font-family:var(--display);font-weight:800;font-size:34px;line-height:1.05;letter-spacing:0;}
+  .lead .dek{font-style:italic;font-size:14px;line-height:1.4;color:#2c2618;
+    max-width:640px;margin:5px auto 0 auto;}
+  .lead-body{display:flex;gap:18px;text-align:justify;margin-top:7px;}
+  .lead-body .col{flex:1;font-size:10.5px;line-height:1.48;}
+  .lead-body .col p + p{margin-top:5px;}
+  .lead-body .first::first-letter{font-family:var(--display);font-weight:800;font-size:30px;
+    line-height:.85;float:left;padding:2px 5px 0 0;}
+  .glance{border-top:2px solid var(--hair);border-bottom:1px solid var(--hair);
+    padding:5px 2px 6px 2px !important;text-align:left;}
+  .glance h4{font-family:var(--sans);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px;}
+  .glance li{list-style:none;font-size:10px;line-height:1.42;padding-left:9px;text-indent:-9px;}
+  .glance li::before{content:"— ";}
+
+  .section-rule{border-top:2.5px solid var(--hair);margin:6px 0 0 0;}
+
+  /* ---------- story grids ---------- */
+  .grid{display:flex;gap:0;margin-top:5px;}
+  .story{flex:1;padding:0 13px;}
+  .story:first-child{padding-left:0;}
+  .story:last-child{padding-right:0;}
+  .story + .story{border-left:1px solid #b9b09a;}
+  .label{font-family:var(--sans);font-weight:700;font-size:8.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--red);margin-bottom:3px;}
+  .story h3{font-family:var(--serif);font-weight:700;font-size:14.5px;line-height:1.15;margin-bottom:2px;}
+  .story p{font-size:10.3px;line-height:1.38;text-align:justify;color:#221c10;}
+  .marketbox{background:var(--box);border:1px solid var(--hair);padding:7px 11px 8px 11px;}
+  .marketbox .label{color:var(--ink);}
+  .marketbox h3{font-size:15px;}
+  .marketbox p{font-size:10.3px;}
+
+  /* ---------- bottom band ---------- */
+  .bottom{display:flex;gap:20px;margin-top:7px;border-top:2.5px solid var(--hair);padding-top:5px;flex:1;}
+  .briefs{flex:1.7;}
+  .bandhead{font-family:var(--sans);font-weight:700;font-size:10px;letter-spacing:.24em;
+    text-transform:uppercase;border-bottom:1px solid var(--hair);padding-bottom:3px;margin-bottom:4px;}
+  .brief-cols{column-count:2;column-gap:20px;column-rule:1px solid #c6bda3;}
+  .brief{font-size:9.2px;line-height:1.24;margin-bottom:4px;break-inside:avoid;text-align:left;}
+  .brief b{font-family:var(--sans);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;}
+  .numbers{flex:0.94;}
+  .num-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;}
+  .num{border-top:1px solid #b9b09a;padding-top:3px;}
+  .num .n{font-family:var(--display);font-weight:800;font-size:17px;line-height:1;}
+  .num .t{font-size:9px;line-height:1.32;color:#2c2618;margin-top:2px;}
+
+  /* ---------- footer ---------- */
+  .footer{border-top:3px solid var(--hair);margin-top:3px;padding-top:2px;text-align:center;}
+  .footer .l1{font-family:var(--sans);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;}
+  .footer .l2{font-size:9.5px;font-style:italic;color:var(--muted);margin-top:2px;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- masthead -->
+  <div class="topbar"><span>Vol. I · No. 26</span><span>One image · The whole day</span><span>Late edition</span></div>
+  <div class="masthead">THE WORLD TODAY</div>
+  <div class="rule-thick"></div>
+  <div class="rule-thin"></div>
+  <div class="dateline">
+    <span class="side">Compiled from the day's wires</span>
+    <span class="date">Thursday, 26 November 2026</span>
+    <span class="side r">An AI agent's front page</span>
+  </div>
+
+  <!-- lead -->
+  <div class="lead">
+    <div class="kicker">Trade War · Washington</div>
+    <h1>Washington Opens a New Tariff Front Against 14 Trading Partners</h1>
+    <p class="dek">Trump accuses the 14 of flooding world markets with excess industrial output — and proposes duties of up to 25% on Indian goods, cut to 17% if New Delhi signs a reciprocal trade deal</p>
+    <div class="lead-body">
+      <div class="col">
+        <p class="first">President Trump announced new tariffs on 14 major trading partners, accusing them of flooding world markets with excess industrial output — aimed mostly at Asian economies, including China, India, Japan and South Korea.</p>
+      </div>
+      <div class="col">
+        <p>The US Trade Representative proposed duties of up to 25% on Indian goods, cut to 17% if New Delhi signs a trade deal. Rep. Grace Meng condemned the plan; markets shrugged it off.</p>
+      </div>
+      <div class="col">
+        <div class="glance">
+          <h4>The plan at a glance</h4>
+          <li><b>14</b> partners targeted</li>
+          <li><b>25%</b> top proposed duty, on Indian goods</li>
+          <li><b>17%</b> if New Delhi signs a deal</li>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-rule"></div>
+
+  <!-- row 1 -->
+  <div class="grid">
+    <div class="story">
+      <div class="label">Egypt</div>
+      <h3>Fuel Tanker Fire Kills at Least 31 on Cairo Ring Road</h3>
+      <p>A fuel tanker overturned in Giza and caught fire, killing at least 31 people and injuring about 21.</p>
+    </div>
+    <div class="story">
+      <div class="label">Ukraine</div>
+      <h3>Russia Hits Kyiv With Ballistic Missiles</h3>
+      <p>The overnight strike wounded seven, the mayor said; Russian strikes also hit grain ships near Odesa.</p>
+    </div>
+    <div class="story">
+      <div class="label">Gaza</div>
+      <h3>Israeli Strikes Kill Nine in Gaza, Medics Say</h3>
+      <p>The dead include the Hamas-appointed deputy education minister; senior operative Khaled Abu Nada was killed in a separate strike.</p>
+    </div>
+  </div>
+
+  <!-- row 2 -->
+  <div class="grid">
+    <div class="story">
+      <div class="label">Europe</div>
+      <h3>EU Leaders Gather in Brussels Over €2 Trillion Budget</h3>
+      <p>Leaders meet over the bloc's €2 trillion long-term budget — and over how to keep financing Ukraine.</p>
+    </div>
+    <div class="story">
+      <div class="label">Health</div>
+      <h3>DR Congo Ebola Cases Pass 12,000 in Worst Outbreak</h3>
+      <p>Cases in DR Congo have passed 12,000 — now the country's worst recorded Ebola outbreak.</p>
+    </div>
+    <div class="story">
+      <div class="label">Space</div>
+      <h3>FCC Approves SpaceX Plan for Up to One Million Satellites</h3>
+      <p>Regulators cleared SpaceX's orbital data centres — up to a million satellites, dubbed “Starmind”.</p>
+    </div>
+  </div>
+
+  <!-- row 3 -->
+  <div class="grid">
+    <div class="story">
+      <div class="label">Technology</div>
+      <h3>Memory-Chip Shortage Triples Some RAM Prices</h3>
+      <p>A memory-chip shortage has tripled some RAM prices, squeezing PC buyers and souring Black Friday deals.</p>
+    </div>
+    <div class="story">
+      <div class="label">Hong Kong</div>
+      <h3>Hong Kong Marks One Year Since the Tai Po Fire</h3>
+      <p>A year after the fire that killed 168 people, the city paused to remember the dead of Tai Po.</p>
+    </div>
+    <div class="story marketbox">
+      <div class="label">Markets</div>
+      <h3>Stocks Rebound on Tariff Calm</h3>
+      <p>Shares rose across Europe and Asia as investors shrugged off the tariff plan; chip shortages clouded Black Friday.</p>
+    </div>
+  </div>
+
+  <!-- bottom band -->
+  <div class="bottom">
+    <div class="briefs">
+      <div class="bandhead">World Briefs</div>
+      <div class="brief-cols">
+        <p class="brief"><b>Jizan</b> — Houthis strike Saudi Arabia's Red Sea port; minor damage, no casualties, a refinery reported damaged.</p>
+        <p class="brief"><b>Pyongyang</b> — Kim Jong Un calls tactical nuclear deployment “important and urgent”, inspecting nuclear facilities on 25 Nov.</p>
+        <p class="brief"><b>Beijing</b> — China investigates Shanghai party chief Chen Jining, raising questions at the top of the party.</p>
+        <p class="brief"><b>Pretoria</b> — A court throws out the report behind the impeachment push against President Ramaphosa.</p>
+        <p class="brief"><b>Madrid</b> — Spain votes on Sunday, with the right favoured.</p>
+        <p class="brief"><b>London</b> — Britain contacts nearly 100,000 ex-military personnel to update their details — a first since the Cold War.</p>
+        <p class="brief"><b>United Nations</b> — The UN warns that aid cuts may raise HIV infections.</p>
+        <p class="brief"><b>California</b> — King tides and storms flood stretches of the coast.</p>
+        <p class="brief"><b>Bangkok</b> — Fire at an oil refinery injures seven.</p>
+        <p class="brief"><b>Miami</b> — A FedEx MD-11 cargo jet overruns the runway; the FAA issued a ground stop on Wednesday evening.</p>
+        <p class="brief"><b>Mumbai</b> — The city marks 18 years since the 26/11 attacks that killed 166.</p>
+        <p class="brief"><b>New York</b> — State bans AI chatbots posing as human to children; 40-plus attorneys general fight Character.AI's chat-data auction.</p>
+        <p class="brief"><b>Microsoft</b> — State-linked hackers — China's Salt Typhoon among them — now use an AI tool called ARTEX.</p>
+        <p class="brief"><b>Sport</b> — The NFL's five-game Thanksgiving slate headlines the American sporting day.</p>
+      </div>
+    </div>
+    <div class="numbers">
+      <div class="bandhead">The Day in Numbers</div>
+      <div class="num-grid">
+        <div class="num"><div class="n">14</div><div class="t">trading partners hit by new US tariffs</div></div>
+        <div class="num"><div class="n">25%</div><div class="t">top proposed duty, on Indian goods</div></div>
+        <div class="num"><div class="n">31</div><div class="t">dead in the Cairo tanker fire</div></div>
+        <div class="num"><div class="n">12,000</div><div class="t">Ebola cases in DR Congo</div></div>
+        <div class="num"><div class="n">1,000,000</div><div class="t">satellites in the SpaceX plan the FCC approved</div></div>
+        <div class="num"><div class="n"><span style="font-family:var(--serif)">€</span>2 trillion</div><div class="t">EU long-term budget argued over in Brussels</div></div>
+        <div class="num"><div class="n">168</div><div class="t">remembered in Hong Kong, a year after Tai Po</div></div>
+        <div class="num"><div class="n">100,000</div><div class="t">former British military personnel contacted</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="footer">
+    <div class="l1">The World Today · Thursday, 26 November 2026 · Compiled from the day's wires · An AI agent's front page</div>
+  </div>
+
+</div>
+</body>
+</html>
